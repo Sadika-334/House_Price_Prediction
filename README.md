@@ -1,4 +1,8 @@
-﻿# EstateIQ – AI-Powered House Price Prediction
+﻿# EstateIQ – AI-Based House Price Prediction
+
+🌐 **Live Website:** https://estateiq-tprm.onrender.com
+
+💻 **GitHub Repository:** https://github.com/Sadika-334/House_Price_Prediction
 
 EstateIQ is a machine-learning-based web application that estimates residential property prices using property characteristics and location information.
 
