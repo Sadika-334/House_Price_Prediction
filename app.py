@@ -1,3 +1,5 @@
+﻿
+import os
 
 from flask import (
     Flask, render_template, request,
@@ -10,7 +12,7 @@ from model import (
 )
 
 app = Flask(__name__)
-app.secret_key = "estateiq-academic-project-secret-key"
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-only-key")
 
 
 @app.route("/")
@@ -112,3 +114,4 @@ def contact():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
