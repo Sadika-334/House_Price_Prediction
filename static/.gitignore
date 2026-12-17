@@ -1,0 +1,28 @@
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Backup files and folders
+design_backup/
+*_backup.py
+*_backup.csv
+
+# Older unused model
+estateiq_model.joblib
+
+# Test and cache files
+.pytest_cache/

@@ -1,0 +1,363 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | EstateIQ{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+
+{% block content %}
+
+<!-- PREMIUM WELCOME SECTION -->
+<section class="home-welcome">
+    <div class="home-welcome-content">
+        <div class="home-eyebrow">
+            <span class="home-status-dot"></span>
+            ESTATEIQ PROPERTY INTELLIGENCE
+        </div>
+
+        <h1>Understand property value.<br>
+            <span>Make smarter decisions.</span>
+        </h1>
+
+        <p>
+            Explore intelligent property valuation powered by machine learning.
+            Analyze property details and generate data-driven price estimates
+            with EstateIQ.
+        </p>
+
+        <div class="home-actions">
+            <a href="{{ url_for('predict') }}" class="home-primary-btn">
+                Start Price Prediction <span>↗</span>
+            </a>
+            <a href="{{ url_for('insights') }}" class="home-secondary-btn">
+                Explore Model Insights →
+            </a>
+        </div>
+
+        
+<div class="home-hero-visual">
+    <div class="home-visual-panel">
+
+        <div class="home-visual-header">
+            <div>
+                <span class="home-visual-overline">ESTATEIQ INTELLIGENCE</span>
+                <h3>Property Valuation</h3>
+            </div>
+            <span class="home-visual-status">
+                <span></span> ACTIVE
+            </span>
+        </div>
+
+        <div class="home-visual-center">
+            <div class="home-visual-house">⌂</div>
+            <div>
+                <span class="home-visual-caption">POWERED BY MACHINE LEARNING</span>
+                <h2>AI Property<br>Analysis</h2>
+                <p>Intelligent price estimation</p>
+            </div>
+        </div>
+
+        <div class="home-visual-footer">
+            <div>
+                <span>MODEL</span>
+                <strong>HistGradientBoosting</strong>
+            </div>
+            <div>
+                <span>INPUT FEATURES</span>
+                <strong>12 Property Features</strong>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+
+<!-- DASHBOARD STATISTICS -->
+<section class="home-section">
+    <div class="home-section-heading">
+        <div>
+            <div class="home-section-eyebrow">PLATFORM OVERVIEW</div>
+            <h2>EstateIQ at a glance</h2>
+            <p>Key information about the property valuation system.</p>
+        </div>
+        <span class="home-updated-label">MODEL INFORMATION</span>
+    </div>
+
+    <div class="home-kpi-grid">
+
+        <article class="home-kpi-card">
+            <div class="home-kpi-top">
+                <span class="home-kpi-icon blue">▤</span>
+                <span class="home-kpi-tag">DATASET</span>
+            </div>
+            <div class="home-kpi-value">173,200</div>
+            <div class="home-kpi-title">Cleaned Listings</div>
+            <p>Property records in the dataset</p>
+        </article>
+
+        <article class="home-kpi-card">
+            <div class="home-kpi-top">
+                <span class="home-kpi-icon pink">◎</span>
+                <span class="home-kpi-tag">EVALUATION</span>
+            </div>
+            <div class="home-kpi-value">0.8789</div>
+            <div class="home-kpi-title">R² Score</div>
+            <p>Held-out evaluation goodness of fit</p>
+        </article>
+
+        <article class="home-kpi-card">
+            <div class="home-kpi-top">
+                <span class="home-kpi-icon purple">⌘</span>
+                <span class="home-kpi-tag">FEATURES</span>
+            </div>
+            <div class="home-kpi-value">12</div>
+            <div class="home-kpi-title">Input Features</div>
+            <p>Property characteristics analyzed</p>
+        </article>
+
+        <article class="home-kpi-card">
+            <div class="home-kpi-top">
+                <span class="home-kpi-icon blue">✧</span>
+                <span class="home-kpi-tag">ALGORITHM</span>
+            </div>
+            <div class="home-kpi-value home-algorithm-value">HGBR</div>
+            <div class="home-kpi-title">Machine Learning</div>
+            <p>Gradient boosting regression</p>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- ANALYTICS SECTION -->
+<section class="home-section">
+    <div class="home-section-heading">
+        <div>
+            <div class="home-section-eyebrow">MODEL ANALYTICS</div>
+            <h2>Prediction performance</h2>
+            <p>Evaluation results from the model test data.</p>
+        </div>
+
+        <a href="{{ url_for('insights') }}" class="home-view-link">
+            Full analytics →
+        </a>
+    </div>
+
+    <div class="home-analytics-grid">
+
+        <article class="home-analytics-card">
+            <div class="home-chart-heading">
+                <div>
+                    <h3>Prediction tolerance</h3>
+                    <p>Evaluated predictions within error thresholds</p>
+                </div>
+                <span class="home-chart-symbol">▥</span>
+            </div>
+
+            <div class="home-bar-chart">
+
+                <div class="home-bar-row">
+                    <div class="home-bar-label">
+                        <span>Within 10% error</span>
+                        <strong>70.03%</strong>
+                    </div>
+                    <div class="home-bar-track">
+                        <div class="home-bar-fill pink-fill" style="width:70.03%"></div>
+                    </div>
+                </div>
+
+                <div class="home-bar-row">
+                    <div class="home-bar-label">
+                        <span>Within 20% error</span>
+                        <strong>81.27%</strong>
+                    </div>
+                    <div class="home-bar-track">
+                        <div class="home-bar-fill blue-fill" style="width:81.27%"></div>
+                    </div>
+                </div>
+
+                <div class="home-bar-row">
+                    <div class="home-bar-label">
+                        <span>Within 30% error</span>
+                        <strong>88.10%</strong>
+                    </div>
+                    <div class="home-bar-track">
+                        <div class="home-bar-fill pink-fill" style="width:88.10%"></div>
+                    </div>
+                </div>
+
+                <div class="home-bar-row">
+                    <div class="home-bar-label">
+                        <span>Within 50% error</span>
+                        <strong>95.54%</strong>
+                    </div>
+                    <div class="home-bar-track">
+                        <div class="home-bar-fill blue-fill" style="width:95.54%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="home-chart-footnote">
+                <span class="home-footnote-dot"></span>
+                Based on held-out model evaluation results.
+            </div>
+        </article>
+
+
+        <article class="home-analytics-card home-model-card">
+            <div class="home-chart-heading">
+                <div>
+                    <h3>Model information</h3>
+                    <p>Technology behind EstateIQ</p>
+                </div>
+                <span class="home-chart-symbol pink-symbol">✧</span>
+            </div>
+
+            <div class="home-model-identity">
+                <div class="home-model-mark">AI</div>
+                <div>
+                    <strong>HistGradientBoosting</strong>
+                    <span>Regression Algorithm</span>
+                </div>
+            </div>
+
+            <div class="home-model-details">
+                <div>
+                    <span>Learning Type</span>
+                    <strong>Supervised Learning</strong>
+                </div>
+                <div>
+                    <span>Prediction Target</span>
+                    <strong>Property Listing Price</strong>
+                </div>
+                <div>
+                    <span>Input Variables</span>
+                    <strong>12 Features</strong>
+                </div>
+                <div>
+                    <span>Evaluation R²</span>
+                    <strong>0.8789</strong>
+                </div>
+            </div>
+
+            <a href="{{ url_for('insights') }}" class="home-model-link">
+                Understand the model →
+            </a>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- PLATFORM FEATURES -->
+<section class="home-section">
+    <div class="home-section-heading">
+        <div>
+            <div class="home-section-eyebrow">EXPLORE ESTATEIQ</div>
+            <h2>Everything in one platform</h2>
+            <p>Powerful tools for intelligent property price analysis.</p>
+        </div>
+    </div>
+
+    <div class="home-feature-grid">
+
+        <article class="home-feature-card">
+            <div class="home-feature-icon blue-feature">⌕</div>
+            <div class="home-feature-number">01 / PREDICTION</div>
+            <h3>AI Price Prediction</h3>
+            <p>
+                Enter property characteristics and receive a machine-learning
+                based estimate of its listing price.
+            </p>
+            <a href="{{ url_for('predict') }}">Calculate property value <span>→</span></a>
+        </article>
+
+        <article class="home-feature-card">
+            <div class="home-feature-icon pink-feature">▥</div>
+            <div class="home-feature-number">02 / ANALYTICS</div>
+            <h3>Model Insights</h3>
+            <p>
+                Understand model evaluation, dataset information,
+                prediction tolerance and machine learning workflow.
+            </p>
+            <a href="{{ url_for('insights') }}">Explore analytics <span>→</span></a>
+        </article>
+
+        <article class="home-feature-card">
+            <div class="home-feature-icon purple-feature">◈</div>
+            <div class="home-feature-number">03 / PLATFORM</div>
+            <h3>About EstateIQ</h3>
+            <p>
+                Discover the project's objectives, technology stack
+                and approach to intelligent property valuation.
+            </p>
+            <a href="{{ url_for('about') }}">Discover the project <span>→</span></a>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="home-section">
+    <div class="home-section-heading">
+        <div>
+            <div class="home-section-eyebrow">SIMPLE PROCESS</div>
+            <h2>How EstateIQ works</h2>
+            <p>Three steps from property information to price estimation.</p>
+        </div>
+    </div>
+
+    <div class="home-process-grid">
+        <div class="home-process-step">
+            <div class="home-process-number">01</div>
+            <div>
+                <h3>Enter property details</h3>
+                <p>Provide the area, location, BHK and other property characteristics.</p>
+            </div>
+        </div>
+
+        <div class="home-process-step">
+            <div class="home-process-number">02</div>
+            <div>
+                <h3>Machine learning analysis</h3>
+                <p>The trained model processes the supplied property information.</p>
+            </div>
+        </div>
+
+        <div class="home-process-step">
+            <div class="home-process-number">03</div>
+            <div>
+                <h3>View your estimate</h3>
+                <p>Explore the estimated property price and price per square foot.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="home-final-cta">
+    <div class="home-cta-content">
+        <div class="home-section-eyebrow">START WITH ESTATEIQ</div>
+        <h2>Your next property insight<br>starts here.</h2>
+        <p>Explore AI-powered property price estimation with EstateIQ.</p>
+    </div>
+
+    <a href="{{ url_for('predict') }}" class="home-cta-button">
+        Predict Property Price <span>↗</span>
+    </a>
+</section>
+
+
+<div class="home-disclaimer">
+    <strong>Important:</strong>
+    EstateIQ provides experimental estimates based on advertised property
+    listing data. Results are not verified sale prices, certified valuations,
+    or guarantees of market value. An R² score measures goodness of fit,
+    not prediction accuracy.
+</div>
+
+{% endblock %}

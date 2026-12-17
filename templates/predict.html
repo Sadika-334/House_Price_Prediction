@@ -1,0 +1,223 @@
+
+{% extends "base.html" %}
+
+{% block title %}Property Valuation | EstateIQ{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="eyebrow">ESTATEIQ · AI VALUATION</div>
+    <h1>Property <span>Price Estimator</span></h1>
+    <p>Enter your property details to generate an intelligent price estimate.</p>
+</section>
+
+<section class="predict-section">
+    <div class="form-layout">
+
+        <div class="form-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PROPERTY INFORMATION</span>
+                    <h2>Tell us about your property</h2>
+                    <p class="form-description">
+                        Complete all details below for a more relevant estimate.
+                    </p>
+                </div>
+                <span class="result-symbol">₹</span>
+            </div>
+
+            <form action="{{ url_for('result') }}" method="POST">
+
+                <div class="form-divider"></div>
+
+                <h3>01. Basic property details</h3>
+                <p class="form-description">
+                    Property size, rooms and location.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field full">
+                        <label for="area_sqft">Property area (sq. ft.)</label>
+                        <input type="number" id="area_sqft"
+                               name="area_sqft"
+                               placeholder="Example: 1500"
+                               min="100" max="10000"
+                               step="any" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="area_type">Area measurement type</label>
+                        <select id="area_type" name="area_type" required>
+                            <option value="Carpet Area">Carpet Area</option>
+                            <option value="Super Area">Super Area</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="bhk">Bedrooms (BHK)</label>
+                        <select id="bhk" name="bhk" required>
+                            {% for value in range(1, 11) %}
+                            <option value="{{ value }}" {% if value == 2 %}selected{% endif %}>
+                                {{ value }} BHK
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input type="number" id="bathrooms"
+                               name="bathrooms" min="1" max="20"
+                               value="2" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="balcony">Balconies</label>
+                        <input type="number" id="balcony"
+                               name="balcony" min="0" max="20"
+                               value="1" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="location">Property location / city</label>
+                        <input type="text" id="location"
+                               name="location"
+                               placeholder="Example: Hyderabad, Bangalore, Kurnool"
+                               maxlength="100" required>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <h3>02. Property information</h3>
+                <p class="form-description">
+                    Select the features and characteristics of your property.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="Status">Property status</label>
+                        <select name="Status" id="Status" required>
+                            <option value="Ready to Move">Ready to Move</option>
+                            <option value="Under Construction">Under Construction</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Transaction">Transaction type</label>
+                        <select name="Transaction" id="Transaction" required>
+                            <option value="Resale">Resale</option>
+                            <option value="New Property">New Property</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Furnishing">Furnishing</label>
+                        <select name="Furnishing" id="Furnishing" required>
+                            <option value="Unfurnished">Unfurnished</option>
+                            <option value="Semi-Furnished">Semi-Furnished</option>
+                            <option value="Furnished">Furnished</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="facing">Property facing</label>
+                        <select name="facing" id="facing" required>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Car Parking">Car parking</label>
+                        <select name="Car Parking" id="Car Parking" required>
+                            <option value="Unknown">Unknown</option>
+                            <option value="1 Open">1 Open</option>
+                            <option value="1 Covered">1 Covered</option>
+                            <option value="2 Open">2 Open</option>
+                            <option value="2 Covered">2 Covered</option>
+                            <option value="1 Open, 1 Covered">1 Open, 1 Covered</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Ownership">Ownership</label>
+                        <select name="Ownership" id="Ownership" required>
+                            <option value="Unknown">Unknown</option>
+                            <option value="Freehold">Freehold</option>
+                            <option value="Co-operative Society">Co-operative Society</option>
+                            <option value="Leasehold">Leasehold</option>
+                            <option value="Power of Attorney">Power of Attorney</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <button type="submit" class="predict-button">
+                    Generate Property Estimate →
+                </button>
+
+                <p class="privacy-note">
+                    Your property details are processed by the EstateIQ application.
+                </p>
+
+            </form>
+        </div>
+
+        <aside class="result-panel">
+
+            <div class="result-top">
+                <span class="result-symbol">₹</span>
+                <span class="result-label">YOUR VALUATION</span>
+            </div>
+
+            <div class="result-placeholder">
+                Your property estimate starts here.
+            </div>
+
+            <p class="result-description">
+                Complete the form to receive a machine-learning-based
+                property price estimate using cleaned property listing data.
+            </p>
+
+            <div class="result-divider"></div>
+
+            <div class="result-feature">
+                <span>✦</span>
+                <div>
+                    <strong>Gradient Boosting</strong>
+                    <small>Machine learning algorithm</small>
+                </div>
+            </div>
+
+            <div class="result-feature">
+                <span>⌂</span>
+                <div>
+                    <strong>12 property features</strong>
+                    <small>Location, area, rooms and facilities</small>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                This is an estimated listing price, not a certified property
+                valuation or guaranteed sale price.
+            </div>
+
+        </aside>
+
+    </div>
+</section>
+
+{% endblock %}

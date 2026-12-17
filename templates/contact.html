@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact | EstateIQ{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="eyebrow">ESTATEIQ · PROJECT INFORMATION</div>
+    <h1>Let's <span>Connect.</span></h1>
+    <p>Discover the technology and ideas behind our intelligent property estimation platform.</p>
+</section>
+
+<section class="content-page contact-layout">
+
+    <!-- Project information -->
+    <div class="content-card">
+
+        <div class="eyebrow">01 · ABOUT THE PROJECT</div>
+        <h2>EstateIQ</h2>
+
+        <p>
+            EstateIQ is an academic House Price Prediction application
+            that uses Machine Learning to estimate residential property
+            listing prices from user-provided property characteristics.
+        </p>
+
+        <div class="contact-detail">
+            <span>Project category</span>
+            <strong>Artificial Intelligence & Machine Learning</strong>
+        </div>
+
+        <div class="contact-detail">
+            <span>Application type</span>
+            <strong>Web-based application</strong>
+        </div>
+
+        <div class="contact-detail">
+            <span>Development stage</span>
+            <strong>Academic prototype</strong>
+        </div>
+
+        <div class="contact-detail">
+            <span>Machine learning algorithm</span>
+            <strong>HistGradientBoostingRegressor</strong>
+        </div>
+
+        <div class="contact-detail">
+            <span>Backend technology</span>
+            <strong>Python & Flask</strong>
+        </div>
+
+    </div>
+
+    <!-- Explore project -->
+    <div class="content-card contact-highlight">
+
+        <div class="feature-icon">✦</div>
+
+        <div class="eyebrow">02 · EXPLORE ESTATEIQ</div>
+
+        <h2>Turning property data into intelligent estimates.</h2>
+
+        <p>
+            Explore how machine learning processes property details
+            and generates an estimated listing price through a simple
+            and user-friendly web interface.
+        </p>
+
+        <a href="{{ url_for('predict') }}" class="primary-button">
+            Try the Property Predictor →
+        </a>
+
+        <div class="form-divider"></div>
+
+        <p>
+            You can also explore the project objectives, technologies
+            and model evaluation results through the About and Insights
+            sections.
+        </p>
+
+        <a href="{{ url_for('about') }}" class="text-button">
+            Explore Project Overview →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

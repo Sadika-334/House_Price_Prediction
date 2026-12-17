@@ -1,0 +1,284 @@
+
+{% extends "base.html" %}
+
+{% block title %}Model Insights | EstateIQ{% endblock %}
+{% block breadcrumb %}Model Insights{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="eyebrow">ESTATEIQ / MODEL INTELLIGENCE</div>
+    <h1>Machine Learning <span>Insights.</span></h1>
+    <p>Explore the dataset, prediction algorithm and evaluation metrics powering EstateIQ.</p>
+</section>
+
+<section class="content-page insights-modern">
+
+    <!-- MODEL OVERVIEW -->
+    <div class="insight-grid">
+
+        <div class="insight-card">
+            <div class="insight-card-icon blue-feature">AI</div>
+            <small>ML ALGORITHM</small>
+            <h2>{{ information.algorithm }}</h2>
+            <p>Supervised learning regression model.</p>
+        </div>
+
+        <div class="insight-card">
+            <div class="insight-card-icon pink-feature">DB</div>
+            <small>TRAINING RECORDS</small>
+            <h2>{{ "{:,}".format(information.training_records) }}</h2>
+            <p>Records used for model training.</p>
+        </div>
+
+        <div class="insight-card">
+            <div class="insight-card-icon purple-feature">12</div>
+            <small>INPUT FEATURES</small>
+            <h2>{{ information.features }}</h2>
+            <p>Property characteristics used for prediction.</p>
+        </div>
+
+    </div>
+
+    <!-- MODEL PERFORMANCE -->
+    <div class="content-card">
+
+        <div class="insights-heading">
+            <div>
+                <div class="eyebrow">MODEL PERFORMANCE</div>
+                <h2>Evaluation Metrics</h2>
+                <p>Statistical measurements used to evaluate the prediction model.</p>
+            </div>
+            <span class="insights-tag">MODEL REPORT</span>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>R² Score</span>
+                <strong>0.8789</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Mean Absolute Error</span>
+                <strong>₹13,06,661</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Root Mean Squared Error</span>
+                <strong>₹44,79,703</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Median Absolute Error</span>
+                <strong>₹3,71,562</strong>
+            </div>
+
+        </div>
+
+        <div class="chart-panel insights-chart-panel">
+
+            <div class="insights-chart-heading">
+                <div>
+                    <h3>Model Evaluation Overview</h3>
+                    <p>Evaluation scores and prediction tolerance measurements.</p>
+                </div>
+                <span class="chart-indicator">EVALUATION</span>
+            </div>
+
+            <div class="metric-chart">
+
+                <div class="metric-row">
+                    <div class="metric-heading">
+                        <span>R² Score</span>
+                        <strong>87.89%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div class="metric-fill" style="width:87.89%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-heading">
+                        <span>Within 10% error</span>
+                        <strong>70.03%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div class="metric-fill pink" style="width:70.03%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-heading">
+                        <span>Within 20% error</span>
+                        <strong>81.27%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div class="metric-fill" style="width:81.27%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-heading">
+                        <span>Within 30% error</span>
+                        <strong>88.10%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div class="metric-fill pink" style="width:88.10%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-heading">
+                        <span>Within 50% error</span>
+                        <strong>95.54%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div class="metric-fill" style="width:95.54%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="report-note">
+            <strong>Understanding R² Score</strong>
+            <p>An R² score of 0.8789 indicates that the model explains approximately 87.89% of the variation in the evaluation target values. It does not mean 87.89% prediction accuracy.</p>
+        </div>
+
+    </div>
+
+    <!-- PREDICTION TOLERANCE -->
+    <div class="content-card">
+
+        <div class="insights-heading">
+            <div>
+                <div class="eyebrow">PREDICTION ERROR ANALYSIS</div>
+                <h2>Prediction Tolerance Analysis</h2>
+                <p>Percentage of evaluated predictions falling within each error range.</p>
+            </div>
+        </div>
+
+        <div class="chart-panel insights-chart-panel">
+
+            <div class="insights-chart-heading">
+                <div>
+                    <h3>Prediction Evaluation Range</h3>
+                    <p>Evaluated prediction tolerance levels.</p>
+                </div>
+            </div>
+
+            <div class="range-chart">
+
+                <div class="range-column">
+                    <strong>70.03%</strong>
+                    <div class="range-bar" style="height:70.03%"></div>
+                    <span>10% error</span>
+                </div>
+
+                <div class="range-column">
+                    <strong>81.27%</strong>
+                    <div class="range-bar pink" style="height:81.27%"></div>
+                    <span>20% error</span>
+                </div>
+
+                <div class="range-column">
+                    <strong>88.10%</strong>
+                    <div class="range-bar" style="height:88.10%"></div>
+                    <span>30% error</span>
+                </div>
+
+                <div class="range-column">
+                    <strong>95.54%</strong>
+                    <div class="range-bar pink" style="height:95.54%"></div>
+                    <span>50% error</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- DATASET OVERVIEW -->
+    <div class="content-card">
+
+        <div class="insights-heading">
+            <div>
+                <div class="eyebrow">DATASET OVERVIEW</div>
+                <h2>Property Data Used by EstateIQ</h2>
+                <p>Explore the 12 property features supplied to the prediction model.</p>
+            </div>
+            <span class="insights-tag">12 FEATURES</span>
+        </div>
+
+        <div class="feature-visual">
+
+            <div class="feature-count">
+                <strong>12</strong>
+                <span>Input Features</span>
+            </div>
+
+            <div class="technology-list">
+                <span>Property Area</span>
+                <span>BHK</span>
+                <span>Bathrooms</span>
+                <span>Balconies</span>
+                <span>Area Type</span>
+                <span>Location</span>
+                <span>Property Status</span>
+                <span>Transaction</span>
+                <span>Furnishing</span>
+                <span>Facing</span>
+                <span>Car Parking</span>
+                <span>Ownership</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ML WORKFLOW -->
+    <div class="content-card">
+
+        <div class="eyebrow">MODEL WORKFLOW</div>
+        <h2>How the Prediction Works</h2>
+        <p>Five stages involved in generating a property price estimate.</p>
+
+        <div class="workflow">
+
+            <div>
+                <strong>01</strong>
+                <span>Property dataset</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Data cleaning</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Feature processing</span>
+            </div>
+
+            <div>
+                <strong>04</strong>
+                <span>Model training</span>
+            </div>
+
+            <div>
+                <strong>05</strong>
+                <span>Price estimation</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODEL LIMITATIONS -->
+    <div class="report-note">
+        <strong>Important Model Limitations</strong>
+        <p>EstateIQ uses advertised property listing prices rather than verified completed sale prices. Model performance depends on dataset coverage and the properties supplied by users.</p>
+        <p>Estimates are experimental and should not be treated as certified property valuations or guaranteed market prices.</p>
+    </div>
+
+</section>
+
+{% endblock %}

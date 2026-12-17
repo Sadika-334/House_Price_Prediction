@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block title %}About EstateIQ | Project Overview{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="eyebrow">DISCOVER ESTATEIQ</div>
+    <h1>Intelligence for <span>Real Estate.</span></h1>
+    <p>Using machine learning to make property price estimation smarter and easier.</p>
+</section>
+
+<section class="content-page">
+
+    <div class="content-card">
+        <div class="eyebrow">01 · PROJECT OVERVIEW</div>
+        <h2>What is EstateIQ?</h2>
+
+        <p>
+            EstateIQ is a machine learning-based house price prediction
+            web application designed to estimate residential property
+            listing prices using important property characteristics.
+        </p>
+
+        <p>
+            Users can enter details such as property area, bedrooms,
+            bathrooms, location, furnishing, parking and ownership.
+            The trained machine learning model analyzes these inputs
+            and generates an estimated property price.
+        </p>
+
+        <p>
+            The application combines Python, Flask and a trained
+            HistGradientBoostingRegressor model to provide an
+            accessible property estimation experience.
+        </p>
+    </div>
+
+    <div class="content-card">
+        <div class="eyebrow">02 · PROJECT OBJECTIVES</div>
+        <h2>What we aim to achieve</h2>
+
+        <ul class="objective-list">
+            <li>Develop a user-friendly house price prediction platform.</li>
+            <li>Apply machine learning to estimate residential property listing prices.</li>
+            <li>Understand how property features influence estimated prices.</li>
+            <li>Integrate a trained machine learning model with a Flask web application.</li>
+            <li>Display property estimates and specifications clearly.</li>
+            <li>Support more informed property research through data-driven estimates.</li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <div class="eyebrow">03 · TECHNOLOGY STACK</div>
+        <h2>Tools and technologies</h2>
+
+        <p>
+            EstateIQ uses the following technologies for data processing,
+            model development and web application implementation.
+        </p>
+
+        <div class="technology-list">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Scikit-learn</span>
+            <span>HistGradientBoostingRegressor</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>SQLite</span>
+            <span>Joblib</span>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="eyebrow">04 · MACHINE LEARNING</div>
+        <h2>How the intelligence works</h2>
+
+        <p>
+            The model learns patterns from cleaned property listing data.
+            It uses the supplied property features to estimate a listing
+            price based on relationships learned during training.
+        </p>
+
+        <p>
+            EstateIQ uses a HistGradientBoostingRegressor algorithm.
+            Its performance is evaluated using regression metrics such
+            as MAE, RMSE and R².
+        </p>
+
+        <p>
+            The estimates are experimental and depend on the quality
+            and coverage of the available listing data.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

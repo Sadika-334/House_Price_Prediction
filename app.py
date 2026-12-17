@@ -1,64 +1,114 @@
-from flask import Flask, render_template, request
-from model import model
-import pandas as pd
+
+from flask import (
+    Flask, render_template, request,
+    flash, redirect, url_for
+)
+
+from model import (
+    predict_house_price,
+    get_model_information
+)
 
 app = Flask(__name__)
+app.secret_key = "estateiq-academic-project-secret-key"
 
-@app.route('/')
+
+@app.route("/")
 def home():
-    return render_template('index.html')
+    return render_template("index.html")
 
-@app.route('/predict', methods=['POST'])
+
+@app.route("/predict")
 def predict():
+    return render_template("predict.html")
 
-    area = float(request.form['area'])
-    bedrooms = int(request.form['bedrooms'])
-    bathrooms = int(request.form['bathrooms'])
-    kitchen = int(request.form['kitchen'])
 
-    storeroom = int(request.form['storeroom'])
-    bighall = int(request.form['bighall'])
+@app.route("/result", methods=["POST"])
+def result():
 
-    parking = int(request.form['parking'])
-    garden = int(request.form['garden'])
-    swimmingpool = int(request.form['swimmingpool'])
+    try:
+        # Collect all property details.
+        house = {
+            "area_sqft": float(request.form["area_sqft"]),
+            "bhk": int(request.form["bhk"]),
+            "bathrooms": int(request.form["bathrooms"]),
+            "balcony": int(request.form["balcony"]),
 
-    data = pd.DataFrame({
-        'area': [area],
-        'bedrooms': [bedrooms],
-        'bathrooms': [bathrooms],
-        'kitchen': [kitchen],
-        'storeroom': [storeroom],
-        'bighall': [bighall],
-        'parking': [parking],
-        'garden': [garden],
-        'swimmingpool': [swimmingpool]
-    })
+            "area_type": request.form["area_type"],
+            "location": request.form["location"].strip(),
+            "Status": request.form["Status"],
+            "Transaction": request.form["Transaction"],
+            "Furnishing": request.form["Furnishing"],
+            "facing": request.form["facing"],
+            "Car Parking": request.form["Car Parking"],
+            "Ownership": request.form["Ownership"]
+        }
 
-    prediction = model.predict(data)
+        # Basic text validation.
+        for field in [
+            "location", "area_type", "Status",
+            "Transaction", "Furnishing", "facing",
+            "Car Parking", "Ownership"
+        ]:
+            if not house[field]:
+                raise ValueError(
+                    f"Please provide {field}."
+                )
 
-    price = prediction[0]
+        # Generate estimate.
+        price = predict_house_price(house)
 
-    # Extra feature values
-    if storeroom == 1:
-        price += 500000
+        price_per_sqft = (
+            price / house["area_sqft"]
+        )
 
-    if bighall == 1:
-        price += 1000000
+        return render_template(
+            "result.html",
+            house=house,
+            price=price,
+            price_per_sqft=price_per_sqft
+        )
 
-    if parking == 1:
-        price += 700000
+    except (ValueError, KeyError) as error:
 
-    if garden == 1:
-        price += 800000
+        flash(str(error), "error")
+        return redirect(url_for("predict"))
 
-    if swimmingpool == 1:
-        price += 2000000
+    except Exception:
+
+        app.logger.exception(
+            "EstateIQ prediction error"
+        )
+
+        flash(
+            "Something went wrong while generating "
+            "your estimate. Please try again.",
+            "error"
+        )
+
+        return redirect(url_for("predict"))
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/insights")
+def insights():
+
+    information = get_model_information()
 
     return render_template(
-        'index.html',
-        prediction_text=f"Estimated House Price: ₹{price:,.0f}"
+        "insights.html",
+        information=information
     )
 
-if __name__ == '__main__':
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
+
+
+if __name__ == "__main__":
     app.run(debug=True)

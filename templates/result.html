@@ -1,0 +1,204 @@
+
+{% extends "base.html" %}
+
+{% block title %}Valuation Report | EstateIQ{% endblock %}
+{% block breadcrumb %}Valuation Report{% endblock %}
+
+{% block content %}
+
+<section class="page-banner report-banner">
+    <div class="eyebrow">ESTATEIQ / PROPERTY INTELLIGENCE</div>
+    <h1>Your Property <span>Valuation</span></h1>
+    <p>Your property analysis is complete. Here is your estimated valuation report.</p>
+</section>
+
+<section class="report-page">
+
+    <!-- VALUATION SUMMARY -->
+    <div class="report-main-grid">
+
+        <div class="report-price-card">
+
+            <div class="report-card-top">
+                <div>
+                    <span class="report-overline">ESTIMATED PROPERTY VALUE</span>
+                    <p>AI-powered property price estimate</p>
+                </div>
+                <div class="report-rupee-icon">₹</div>
+            </div>
+
+            <div class="report-price">
+                ₹ {{ "{:,.0f}".format(price) }}
+            </div>
+
+            <div class="report-success">
+                <span class="report-success-dot"></span>
+                Prediction successfully generated
+            </div>
+
+            <div class="report-price-divider"></div>
+
+            <div class="report-price-stats">
+                <div>
+                    <span>PROPERTY AREA</span>
+                    <strong>{{ "{:,.0f}".format(house.area_sqft) }} sq. ft.</strong>
+                </div>
+                <div>
+                    <span>ESTIMATED PRICE / SQ. FT.</span>
+                    <strong>₹ {{ "{:,.2f}".format(price_per_sqft) }}</strong>
+                </div>
+            </div>
+
+            <div class="report-card-decoration"></div>
+        </div>
+
+        <!-- REPORT STATUS -->
+        <div class="report-summary-card">
+            <span class="report-overline">VALUATION SUMMARY</span>
+            <h2>Property Overview</h2>
+            <p class="report-summary-description">
+                A summary of the property information submitted to the
+                EstateIQ prediction model.
+            </p>
+
+            <div class="report-summary-item">
+                <span>Property location</span>
+                <strong>{{ house.location }}</strong>
+            </div>
+
+            <div class="report-summary-item">
+                <span>Configuration</span>
+                <strong>{{ house.bhk }} BHK · {{ house.bathrooms }} Bathrooms</strong>
+            </div>
+
+            <div class="report-summary-item">
+                <span>Area type</span>
+                <strong>{{ house.area_type }}</strong>
+            </div>
+
+            <div class="report-summary-item">
+                <span>Property status</span>
+                <strong>{{ house.Status }}</strong>
+            </div>
+
+            <div class="report-model-tag">
+                <span class="report-model-dot"></span>
+                Generated using machine learning
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PROPERTY SPECIFICATIONS -->
+    <div class="report-details-card">
+
+        <div class="report-section-heading">
+            <div>
+                <span class="report-overline">PROPERTY INFORMATION</span>
+                <h2>Property Specifications</h2>
+                <p>All 12 features used to generate this property estimate.</p>
+            </div>
+            <div class="report-feature-count">12 <span>FEATURES</span></div>
+        </div>
+
+        <div class="report-details-grid">
+
+            <div class="report-detail-item">
+                <span>Bedrooms</span>
+                <strong>{{ house.bhk }} BHK</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Bathrooms</span>
+                <strong>{{ house.bathrooms }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Balconies</span>
+                <strong>{{ house.balcony }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Property area</span>
+                <strong>{{ "{:,.0f}".format(house.area_sqft) }} sq. ft.</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Area type</span>
+                <strong>{{ house.area_type }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Location</span>
+                <strong>{{ house.location }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Property status</span>
+                <strong>{{ house.Status }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Transaction</span>
+                <strong>{{ house.Transaction }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Furnishing</span>
+                <strong>{{ house.Furnishing }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Facing</span>
+                <strong>{{ house.facing }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Car parking</span>
+                <strong>{{ house["Car Parking"] }}</strong>
+            </div>
+
+            <div class="report-detail-item">
+                <span>Ownership</span>
+                <strong>{{ house.Ownership }}</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- IMPORTANT INFORMATION -->
+    <div class="report-disclaimer">
+        <div class="report-disclaimer-icon">i</div>
+        <div>
+            <h3>Important Information About This Estimate</h3>
+            <p>
+                This estimate is generated using a machine learning model
+                trained on 173,200 cleaned property listing records.
+            </p>
+            <p>
+                The dataset contains advertised listing prices, not verified
+                completed sale prices. This result is an experimental estimate
+                and is not a certified valuation, guaranteed market price,
+                or financial advice.
+            </p>
+            <p>
+                Actual property prices may differ based on exact location,
+                building condition, amenities, market demand and other factors.
+            </p>
+        </div>
+    </div>
+
+    <!-- REPORT ACTIONS -->
+    <div class="report-actions">
+        <a href="{{ url_for('predict') }}" class="report-primary-button">
+            Predict Another Property <span>→</span>
+        </a>
+
+        <a href="{{ url_for('home') }}" class="report-secondary-button">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

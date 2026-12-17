@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+*.log
+.vscode/
+.idea/
+.pytest_cache/
+design_backup/
+*_backup.py
+*_backup.csv
+estateiq_model.joblib
