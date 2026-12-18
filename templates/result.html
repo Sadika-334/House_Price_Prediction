@@ -188,17 +188,28 @@
         </div>
     </div>
 
+    
     <!-- REPORT ACTIONS -->
-    <div class="report-actions">
-        <a href="{{ url_for('predict') }}" class="report-primary-button">
-            Predict Another Property <span>→</span>
+     <div class="report-actions">
+
+        <a href="{{ url_for('download_report') }}"
+         class="report-primary-button">
+         Download PDF Report ↓
         </a>
 
-        <a href="{{ url_for('home') }}" class="report-secondary-button">
-            ← Back to Dashboard
+        <a href="{{ url_for('predict') }}"
+          class="report-secondary-button">
+          Predict Another Property →
         </a>
+
+        <a href="{{ url_for('home') }}"
+          class="report-secondary-button">
+          ← Back to Dashboard
+        </a>
+
     </div>
 
 </section>
 
 {% endblock %}
+  
